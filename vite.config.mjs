@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
+      '@': resolve(import.meta.dirname, 'src'),
     },
   },
   build: {
@@ -20,12 +20,6 @@ export default defineConfig({
         drop_debugger: true,
       },
     },
-    // Generate service worker in production mode
-    rollupOptions: {
-      output: {
-        manualChunks: {}
-      }
-    }
   },
   server: {
     port: 8001,
